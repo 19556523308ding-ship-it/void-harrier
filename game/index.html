@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOID HARRIER — an original arcade game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #020108;
+    height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+  }
+  canvas {
+    display: block;
+    width: min(960px, 100vw);
+    height: auto;
+    aspect-ratio: 960 / 640;
+    background: #020108;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
