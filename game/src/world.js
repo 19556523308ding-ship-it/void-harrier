@@ -166,7 +166,16 @@ function fireBullet(world) {
 }
 
 export function stepWorld(world, input, dt) {
-  if (world.screen !== SCREEN_PLAY || world.paused) return;
+  if (world.screen !== SCREEN_PLAY || world.paused) {
+    // The final hit sets flash/shake and switches to GAME OVER in the
+    // same step. Without this the values never decay, so the red flash
+    // and shake freeze on the end screen forever. Let them settle.
+    if (world.screen === SCREEN_OVER) {
+      if (world.shake > 0) world.shake -= dt;
+      if (world.flash > 0) world.flash -= dt;
+    }
+    return;
+  }
   world.time += dt;
   const p = world.player;
 
