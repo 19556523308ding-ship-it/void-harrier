@@ -46,7 +46,9 @@ if (shot) {
         world.muted = audio.toggleMute();
       } else if (key === 'p' && world.screen === SCREEN_PLAY) {
         world.paused = !world.paused;
-      } else if (key === 'r' && (world.screen === SCREEN_OVER || world.screen === SCREEN_PLAY)) {
+      } else if (key === 'r') {
+        // R restarts from anywhere — title, play, or game over — as
+        // the title screen and README promise.
         startGame(world);
       } else if (key === 'enter' && world.screen === SCREEN_TITLE) {
         audio.ensure();
